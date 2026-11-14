@@ -1,4 +1,4 @@
-class_name Latar
+class_name ProtoLatar
 extends Control
 ## Latar sementara yang digambar dari kode: Hutan Angka (hutan jamur senja)
 ## dan Taman Kata (taman bunga terang).

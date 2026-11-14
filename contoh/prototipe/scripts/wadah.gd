@@ -1,4 +1,4 @@
-class_name Wadah
+class_name ProtoWadah
 extends Control
 ## Satu wadah di panggung (meja, keranjang, nampan). Menggambar dirinya dan isinya.
 
@@ -65,13 +65,13 @@ func pos_token(i: int) -> Vector2:
 func _draw() -> void:
 	var r := _badan()
 	if sorot.a > 0.0:
-		draw_style_box(UiTheme.kotak(sorot, 18), Rect2(Vector2.ZERO, size).grow(6))
+		draw_style_box(ProtoUiTheme.kotak(sorot, 18), Rect2(Vector2.ZERO, size).grow(6))
 	match jenis:
 		"meja":
 			var kayu := Color("8a5a35")
 			draw_rect(Rect2(r.position.x + 18, r.end.y - 28, 14, 28), kayu.darkened(0.25))
 			draw_rect(Rect2(r.end.x - 32, r.end.y - 28, 14, 28), kayu.darkened(0.25))
-			draw_style_box(UiTheme.kotak(kayu, 6), Rect2(r.position.x, r.end.y - 42, r.size.x, 16))
+			draw_style_box(ProtoUiTheme.kotak(kayu, 6), Rect2(r.position.x, r.end.y - 42, r.size.x, 16))
 		"keranjang":
 			var anyam := Color("c48a4a")
 			var atas := r.end.y - minf(r.size.y * 0.55, 80.0)
@@ -85,14 +85,14 @@ func _draw() -> void:
 				var kiri := lerpf(r.position.x + 2, r.position.x + r.size.x * 0.12, t)
 				draw_line(Vector2(kiri, y), Vector2(r.end.x - (kiri - r.position.x), y), anyam.darkened(0.25), 2.0)
 				y += 14.0
-			draw_style_box(UiTheme.kotak(anyam.darkened(0.3), 6), Rect2(r.position.x, atas - 6, r.size.x, 12))
+			draw_style_box(ProtoUiTheme.kotak(anyam.darkened(0.3), 6), Rect2(r.position.x, atas - 6, r.size.x, 12))
 		"nampan":
-			draw_style_box(UiTheme.kotak(Color("c9ced6"), 9), Rect2(r.position.x, r.end.y - 18, r.size.x, 18))
+			draw_style_box(ProtoUiTheme.kotak(Color("c9ced6"), 9), Rect2(r.position.x, r.end.y - 18, r.size.x, 18))
 			draw_rect(Rect2(r.position.x + 6, r.end.y - 16, r.size.x - 12, 4), Color(1, 1, 1, 0.6))
 	var s := ukuran_token()
 	for i in jumlah:
-		GambarObjek.gambar(self, objek, pos_token(i), s * 0.9)
+		ProtoGambarObjek.gambar(self, objek, pos_token(i), s * 0.9)
 	var label := Rect2(0, size.y - TINGGI_LABEL + 4, size.x, TINGGI_LABEL - 4)
-	draw_style_box(UiTheme.kotak(Color(0.1, 0.06, 0.18, 0.7), 12), label)
+	draw_style_box(ProtoUiTheme.kotak(Color(0.1, 0.06, 0.18, 0.7), 12), label)
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(0, label.position.y + 21), "%s: %d" % [nama, jumlah], HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, UiTheme.KREM)
+	draw_string(font, Vector2(0, label.position.y + 21), "%s: %d" % [nama, jumlah], HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, ProtoUiTheme.KREM)

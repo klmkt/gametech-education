@@ -1,4 +1,4 @@
-class_name Panggung
+class_name ProtoPanggung
 extends Control
 ## Menata wadah dan memutar peristiwa dari Interpreter menjadi animasi Tween.
 
@@ -19,7 +19,7 @@ func siapkan(soal: Dictionary) -> void:
 	urutan.clear()
 	objek = soal.objek
 	for w in soal.wadah:
-		var n := Wadah.new()
+		var n := ProtoWadah.new()
 		n.id = w.id
 		n.nama = w.nama
 		n.jenis = w.jenis
@@ -33,10 +33,10 @@ func siapkan(soal: Dictionary) -> void:
 
 func atur_isi(isi: Dictionary) -> void:
 	for c in get_children():
-		if c is TokenTerbang:
+		if c is ProtoTokenTerbang:
 			c.queue_free()
 	for id in wadah:
-		var w: Wadah = wadah[id]
+		var w: ProtoWadah = wadah[id]
 		w.jumlah = int(isi.get(id, 0))
 		w.cadang = 0
 		w.sorot = Color.TRANSPARENT
@@ -44,7 +44,7 @@ func atur_isi(isi: Dictionary) -> void:
 
 
 func _draw() -> void:
-	draw_style_box(UiTheme.kotak(Color(1, 1, 1, 0.1), 20, 2, Color(1, 1, 1, 0.25)), Rect2(Vector2.ZERO, size))
+	draw_style_box(ProtoUiTheme.kotak(Color(1, 1, 1, 0.1), 20, 2, Color(1, 1, 1, 0.25)), Rect2(Vector2.ZERO, size))
 
 
 func _atur_letak() -> void:
@@ -70,7 +70,7 @@ func _atur_letak() -> void:
 		x += lw + jarak
 
 
-func _letak(w: Wadah, p: Vector2, s: Vector2) -> void:
+func _letak(w: ProtoWadah, p: Vector2, s: Vector2) -> void:
 	w.position = p
 	w.size = s
 	w.queue_redraw()
@@ -106,8 +106,8 @@ func _jeda(n: int) -> float:
 	return clampf(1.2 / maxf(1.0, n), 0.04, 0.14)
 
 
-func _token_baru(pusat: Vector2, s: float) -> TokenTerbang:
-	var t := TokenTerbang.new()
+func _token_baru(pusat: Vector2, s: float) -> ProtoTokenTerbang:
+	var t := ProtoTokenTerbang.new()
 	t.objek = objek
 	t.size = Vector2(s, s)
 	t.pivot_offset = t.size / 2.0
@@ -116,7 +116,7 @@ func _token_baru(pusat: Vector2, s: float) -> TokenTerbang:
 	return t
 
 
-func _tiba(w: Wadah, t: TokenTerbang) -> void:
+func _tiba(w: ProtoWadah, t: ProtoTokenTerbang) -> void:
 	w.cadang -= 1
 	w.jumlah += 1
 	w.queue_redraw()
@@ -129,7 +129,7 @@ func _tunggu(tw: Tween) -> void:
 
 
 func _tambah(id: String, n: int) -> void:
-	var w: Wadah = wadah[id]
+	var w: ProtoWadah = wadah[id]
 	var tw: Tween = null
 	for i in n:
 		var idx := w.jumlah + w.cadang
@@ -146,7 +146,7 @@ func _tambah(id: String, n: int) -> void:
 
 
 func _ambil(id: String, n: int) -> void:
-	var w: Wadah = wadah[id]
+	var w: ProtoWadah = wadah[id]
 	var tw: Tween = null
 	for i in n:
 		if w.jumlah <= 0:
@@ -170,8 +170,8 @@ func _pindah_banyak(pasangan: Array, n: int) -> void:
 	var total := n * pasangan.size()
 	for i in n:
 		for p in pasangan:
-			var a: Wadah = wadah[p[0]]
-			var b: Wadah = wadah[p[1]]
+			var a: ProtoWadah = wadah[p[0]]
+			var b: ProtoWadah = wadah[p[1]]
 			if a.jumlah <= 0:
 				continue
 			var p0 := a.position + a.pos_token(a.jumlah - 1)
@@ -188,14 +188,14 @@ func _pindah_banyak(pasangan: Array, n: int) -> void:
 	await _tunggu(tw)
 
 
-func _lengkung(p: float, t: TokenTerbang, p0: Vector2, p1: Vector2) -> void:
+func _lengkung(p: float, t: ProtoTokenTerbang, p0: Vector2, p1: Vector2) -> void:
 	t.position = p0.lerp(p1, p) + Vector2(0, -sin(p * PI) * 90.0) - t.size / 2.0
 
 
 func _goyang(id: String) -> void:
 	if not wadah.has(id):
 		return
-	var w: Wadah = wadah[id]
+	var w: ProtoWadah = wadah[id]
 	w.sorot = Color(0.88, 0.34, 0.42, 0.45)
 	w.queue_redraw()
 	var x := w.position.x

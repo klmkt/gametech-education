@@ -1,4 +1,4 @@
-class_name ModeBlok
+class_name ProtoModeBlok
 extends VBoxContainer
 ## Layar soal Matematika: panel soal kiri, panggung tengah, palet kanan, ruang susun bawah.
 
@@ -9,17 +9,17 @@ signal kunci(aktif: bool)
 const URUTAN_PALET := ["tambah", "ambil", "pindahkan", "bagi_rata", "ulangi", "jawab"]
 
 var soal: Dictionary
-var panggung: Panggung
-var zona: ZonaBlok
-var mimo: MimoGambar
+var panggung: ProtoPanggung
+var zona: ProtoZonaBlok
+var mimo: ProtoMimoGambar
 var berjalan := false
-var _blok_disorot: Blok = null
+var _blok_disorot: ProtoBlok = null
 
 
-func setup(p_soal: Dictionary) -> ModeBlok:
+func setup(p_soal: Dictionary) -> ProtoModeBlok:
 	soal = p_soal
 	add_theme_constant_override("separation", 12)
-	zona = ZonaBlok.new(false)
+	zona = ProtoZonaBlok.new(false)
 	zona.soal = soal
 
 	var atas := HBoxContainer.new()
@@ -34,49 +34,49 @@ func setup(p_soal: Dictionary) -> ModeBlok:
 	var vs := VBoxContainer.new()
 	vs.add_theme_constant_override("separation", 8)
 	ps.add_child(vs)
-	vs.add_child(UiTheme.label("SOAL", 16, UiTheme.UNGU_MUDA))
+	vs.add_child(ProtoUiTheme.label("SOAL", 16, ProtoUiTheme.UNGU_MUDA))
 	var teks := RichTextLabel.new()
 	teks.bbcode_enabled = true
 	teks.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	teks.add_theme_font_size_override("normal_font_size", 21)
 	teks.add_theme_font_size_override("bold_font_size", 21)
-	teks.add_theme_color_override("font_outline_color", UiTheme.KREM)
+	teks.add_theme_color_override("font_outline_color", ProtoUiTheme.KREM)
 	teks.add_theme_constant_override("line_separation", 6)
 	teks.text = soal.teks_jadi
 	vs.add_child(teks)
 	var baris_mimo := HBoxContainer.new()
 	vs.add_child(baris_mimo)
-	mimo = MimoGambar.new()
+	mimo = ProtoMimoGambar.new()
 	baris_mimo.add_child(mimo)
 	var balon := PanelContainer.new()
 	balon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	balon.add_theme_stylebox_override("panel", UiTheme.kotak(Color("f6e7c8"), 12, 0, Color.TRANSPARENT, 8))
-	var tip := UiTheme.label(soal.tip_jadi, 16)
+	balon.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(Color("f6e7c8"), 12, 0, Color.TRANSPARENT, 8))
+	var tip := ProtoUiTheme.label(soal.tip_jadi, 16)
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip.custom_minimum_size.x = 240
 	balon.add_child(tip)
 	baris_mimo.add_child(balon)
 
 	# Panggung
-	panggung = Panggung.new()
+	panggung = ProtoPanggung.new()
 	panggung.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panggung.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	atas.add_child(panggung)
 	panggung.siapkan(soal)
 
 	# Palet
-	var pp := PanelPalet.new()
+	var pp := ProtoPanelPalet.new()
 	pp.custom_minimum_size.x = 240
-	pp.add_theme_stylebox_override("panel", UiTheme.kotak(Color(0.12, 0.08, 0.22, 0.7), 16, 0, Color.TRANSPARENT, 12))
+	pp.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(Color(0.12, 0.08, 0.22, 0.7), 16, 0, Color.TRANSPARENT, 12))
 	atas.add_child(pp)
 	var vp := VBoxContainer.new()
 	vp.add_theme_constant_override("separation", 7)
 	pp.add_child(vp)
-	vp.add_child(UiTheme.label("PALET BLOK", 16, UiTheme.KREM))
+	vp.add_child(ProtoUiTheme.label("PALET BLOK", 16, ProtoUiTheme.KREM))
 	for t in URUTAN_PALET:
 		if t in soal.palet:
-			vp.add_child(ItemPalet.new().setup(t, zona))
-	var buang := UiTheme.label("Seret blok ke sini untuk membuangnya.", 14, Color(UiTheme.KREM, 0.7))
+			vp.add_child(ProtoItemPalet.new().setup(t, zona))
+	var buang := ProtoUiTheme.label("Seret blok ke sini untuk membuangnya.", 14, Color(ProtoUiTheme.KREM, 0.7))
 	buang.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	buang.custom_minimum_size.x = 200
 	if soal.palet.size() <= 4:
@@ -94,7 +94,7 @@ func setup(p_soal: Dictionary) -> ModeBlok:
 	bawah.add_child(pr)
 	var vr := VBoxContainer.new()
 	pr.add_child(vr)
-	vr.add_child(UiTheme.label("RUANG SUSUN", 16, UiTheme.UNGU_MUDA))
+	vr.add_child(ProtoUiTheme.label("RUANG SUSUN", 16, ProtoUiTheme.UNGU_MUDA))
 	var gulir := ScrollContainer.new()
 	gulir.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gulir.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -105,10 +105,10 @@ func setup(p_soal: Dictionary) -> ModeBlok:
 	vt.custom_minimum_size.x = 230
 	vt.add_theme_constant_override("separation", 12)
 	bawah.add_child(vt)
-	var reset := UiTheme.tombol("Reset", UiTheme.MAWAR, 20)
+	var reset := ProtoUiTheme.tombol("Reset", ProtoUiTheme.MAWAR, 20)
 	reset.pressed.connect(_reset)
 	vt.add_child(reset)
-	var jalan := UiTheme.tombol("> JALANKAN", UiTheme.KUNING, 28, UiTheme.TEKS)
+	var jalan := ProtoUiTheme.tombol("> JALANKAN", ProtoUiTheme.KUNING, 28, ProtoUiTheme.TEKS)
 	jalan.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	jalan.pressed.connect(jalankan)
 	vt.add_child(jalan)
@@ -136,7 +136,7 @@ func jalankan() -> void:
 	var nama := {}
 	for w in soal.wadah:
 		nama[w.id] = w.nama
-	var hasil := Interpreter.jalankan(program, soal.isi_awal_jadi, ids, nama)
+	var hasil := ProtoInterpreter.jalankan(program, soal.isi_awal_jadi, ids, nama)
 	for ev in hasil.peristiwa:
 		_sorot(ev.get("ref"))
 		await panggung.putar(ev)
@@ -152,7 +152,7 @@ func jalankan() -> void:
 		return
 	var vars: Dictionary = soal.nilai.duplicate()
 	vars.merge(hasil.isi, true)
-	if SoalBank.evaluasi(soal.cek, vars) == true:
+	if ProtoSoalBank.evaluasi(soal.cek, vars) == true:
 		mimo.ekspresi = "senang"
 		dijawab.emit(true, "Isi panggung sudah sesuai soal: %s." % _ringkas(hasil.isi))
 	else:
@@ -170,7 +170,7 @@ func _ringkas(isi: Dictionary) -> String:
 func _sorot(ref) -> void:
 	if _blok_disorot != null and is_instance_valid(_blok_disorot):
 		_blok_disorot.sorot(false)
-	_blok_disorot = ref if ref is Blok and is_instance_valid(ref) else null
+	_blok_disorot = ref if ref is ProtoBlok and is_instance_valid(ref) else null
 	if _blok_disorot:
 		_blok_disorot.sorot(true)
 
@@ -186,12 +186,12 @@ func pasang_solusi() -> void:
 func _nilai_solusi(v):
 	var ids: Array = soal.wadah.map(func(w): return w.id)
 	if v is String and not (v in ids):
-		return int(SoalBank.evaluasi(v, soal.nilai))
+		return int(ProtoSoalBank.evaluasi(v, soal.nilai))
 	return v
 
 
-func _blok_dari(d: Dictionary) -> Blok:
-	var b := Blok.new().setup(d.tipe, soal)
+func _blok_dari(d: Dictionary) -> ProtoBlok:
+	var b := ProtoBlok.new().setup(d.tipe, soal)
 	for k in d:
 		if k != "tipe" and k != "isi":
 			b.atur(k, _nilai_solusi(d[k]))

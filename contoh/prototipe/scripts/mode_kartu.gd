@@ -1,4 +1,4 @@
-class_name ModeKartu
+class_name ProtoModeKartu
 extends HBoxContainer
 ## Layar soal Bahasa Indonesia: teks bacaan di kiri, pertanyaan + slot + kartu di kanan.
 
@@ -8,12 +8,12 @@ signal kunci(aktif: bool)
 
 var soal: Dictionary
 var teks_bacaan: RichTextLabel
-var slots: Array[SlotKartu] = []
-var kolam: KolamKartu
+var slots: Array[ProtoSlotKartu] = []
+var kolam: ProtoKolamKartu
 var kartu_semua: Dictionary = {}
 
 
-func setup(p_soal: Dictionary) -> ModeKartu:
+func setup(p_soal: Dictionary) -> ProtoModeKartu:
 	soal = p_soal
 	add_theme_constant_override("separation", 14)
 
@@ -24,8 +24,8 @@ func setup(p_soal: Dictionary) -> ModeKartu:
 	var vk := VBoxContainer.new()
 	vk.add_theme_constant_override("separation", 8)
 	pk.add_child(vk)
-	vk.add_child(UiTheme.label("BACAAN", 16, UiTheme.UNGU_MUDA))
-	vk.add_child(UiTheme.label(soal.bacaan_judul, 26, UiTheme.UNGU))
+	vk.add_child(ProtoUiTheme.label("BACAAN", 16, ProtoUiTheme.UNGU_MUDA))
+	vk.add_child(ProtoUiTheme.label(soal.bacaan_judul, 26, ProtoUiTheme.UNGU))
 	teks_bacaan = RichTextLabel.new()
 	teks_bacaan.bbcode_enabled = true
 	teks_bacaan.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -42,13 +42,13 @@ func setup(p_soal: Dictionary) -> ModeKartu:
 	add_child(kanan)
 
 	var pq := PanelContainer.new()
-	pq.add_theme_stylebox_override("panel", UiTheme.kotak(UiTheme.KUNING, 14, 0, Color.TRANSPARENT, 12))
-	var tanya := UiTheme.label(soal.pertanyaan, 22)
+	pq.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(ProtoUiTheme.KUNING, 14, 0, Color.TRANSPARENT, 12))
+	var tanya := ProtoUiTheme.label(soal.pertanyaan, 22)
 	tanya.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pq.add_child(tanya)
 	kanan.add_child(pq)
 
-	kolam = KolamKartu.new()
+	kolam = ProtoKolamKartu.new()
 	var ps := PanelContainer.new()
 	var vs := VBoxContainer.new()
 	vs.add_theme_constant_override("separation", 8)
@@ -57,12 +57,12 @@ func setup(p_soal: Dictionary) -> ModeKartu:
 	for s in soal.slot:
 		var baris := HBoxContainer.new()
 		baris.add_theme_constant_override("separation", 10)
-		var lbl := UiTheme.label(s.label, 20, UiTheme.UNGU)
+		var lbl := ProtoUiTheme.label(s.label, 20, ProtoUiTheme.UNGU)
 		lbl.custom_minimum_size = Vector2(170, 0)
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		baris.add_child(lbl)
-		var slot := SlotKartu.new().setup(s.jawaban, kolam)
+		var slot := ProtoSlotKartu.new().setup(s.jawaban, kolam)
 		baris.add_child(slot)
 		vs.add_child(baris)
 		slots.append(slot)
@@ -74,17 +74,17 @@ func setup(p_soal: Dictionary) -> ModeKartu:
 	var vkolam := VBoxContainer.new()
 	vkolam.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	baris_bawah.add_child(vkolam)
-	vkolam.add_child(UiTheme.label("KARTU  (seret ke slot, atau ketuk)", 16, UiTheme.KREM))
+	vkolam.add_child(ProtoUiTheme.label("KARTU  (seret ke slot, atau ketuk)", 16, ProtoUiTheme.KREM))
 	kolam.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vkolam.add_child(kolam)
 	var acak: Array = soal.kartu.duplicate()
 	acak.shuffle()
 	for d in acak:
-		var k := Kartu.new().setup(d)
+		var k := ProtoKartu.new().setup(d)
 		k.diketuk.connect(_kartu_diketuk)
 		kartu_semua[k.id] = k
 		kolam.terima_kartu(k)
-	var periksa := UiTheme.tombol("PERIKSA", UiTheme.KUNING, 26, UiTheme.TEKS)
+	var periksa := ProtoUiTheme.tombol("PERIKSA", ProtoUiTheme.KUNING, 26, ProtoUiTheme.TEKS)
 	periksa.custom_minimum_size = Vector2(210, 0)
 	periksa.pressed.connect(periksa_jawaban)
 	baris_bawah.add_child(periksa)
@@ -101,8 +101,8 @@ func tulis_bacaan(sorot: Array) -> void:
 	teks_bacaan.text = teks.strip_edges()
 
 
-func _kartu_diketuk(k: Kartu) -> void:
-	if k.get_parent() is SlotKartu:
+func _kartu_diketuk(k: ProtoKartu) -> void:
+	if k.get_parent() is ProtoSlotKartu:
 		kolam.terima_kartu(k)
 		return
 	for s in slots:
@@ -118,7 +118,7 @@ func periksa_jawaban() -> void:
 			pesan.emit("Isi semua slot dulu, ya!")
 			return
 	kunci.emit(true)
-	var salah: Array[SlotKartu] = []
+	var salah: Array[ProtoSlotKartu] = []
 	var benar_n := 0
 	for s in slots:
 		if s.terkunci:

@@ -1,4 +1,4 @@
-class_name Interpreter
+class_name ProtoInterpreter
 extends RefCounted
 ## Menjalankan susunan blok terhadap isi panggung dan menghasilkan daftar peristiwa
 ## yang nanti diputar Panggung sebagai animasi. Batas 200 langkah per eksekusi.

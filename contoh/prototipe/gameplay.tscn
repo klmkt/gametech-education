@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/gameplay.gd" id="1_gameplay"]
+[ext_resource type="Script" path="res://contoh/prototipe/scripts/gameplay.gd" id="1_gameplay"]
 
 [node name="Gameplay" type="Control"]
 layout_mode = 3

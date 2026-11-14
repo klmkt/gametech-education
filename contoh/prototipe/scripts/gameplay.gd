@@ -10,7 +10,7 @@ var mode: Control
 var percobaan := 0
 var selesai := false
 
-var latar: Latar
+var latar: ProtoLatar
 var label_judul: Label
 var label_percobaan: Label
 var wadah_mode: MarginContainer
@@ -21,14 +21,14 @@ var overlay: Control
 var ov_judul: Label
 var ov_pesan: RichTextLabel
 var ov_tombol: Button
-var ov_mimo: MimoGambar
+var ov_mimo: ProtoMimoGambar
 var _aksi_overlay := ""
 var _hasil_uji = null
 
 
 func _ready() -> void:
-	theme = UiTheme.buat()
-	latar = Latar.new()
+	theme = ProtoUiTheme.buat()
+	latar = ProtoLatar.new()
 	latar.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(latar)
 
@@ -42,23 +42,23 @@ func _ready() -> void:
 	m.add_child(v)
 
 	var bar_panel := PanelContainer.new()
-	bar_panel.add_theme_stylebox_override("panel", UiTheme.kotak(Color(0.12, 0.08, 0.22, 0.8), 14, 0, Color.TRANSPARENT, 6))
+	bar_panel.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(Color(0.12, 0.08, 0.22, 0.8), 14, 0, Color.TRANSPARENT, 6))
 	v.add_child(bar_panel)
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 10)
 	bar_panel.add_child(bar)
-	label_judul = UiTheme.label("", 22, UiTheme.KREM)
+	label_judul = ProtoUiTheme.label("", 22, ProtoUiTheme.KREM)
 	label_judul.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label_judul.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(label_judul)
-	label_percobaan = UiTheme.label("", 20, UiTheme.KUNING)
+	label_percobaan = ProtoUiTheme.label("", 20, ProtoUiTheme.KUNING)
 	label_percobaan.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(label_percobaan)
-	var sebelum := UiTheme.tombol("<", UiTheme.UNGU_MUDA, 20)
+	var sebelum := ProtoUiTheme.tombol("<", ProtoUiTheme.UNGU_MUDA, 20)
 	sebelum.custom_minimum_size = Vector2(56, 48)
 	sebelum.pressed.connect(func(): muat(indeks - 1))
 	bar.add_child(sebelum)
-	var lewati := UiTheme.tombol("Lewati >", UiTheme.UNGU_MUDA, 20)
+	var lewati := ProtoUiTheme.tombol("Lewati >", ProtoUiTheme.UNGU_MUDA, 20)
 	lewati.custom_minimum_size = Vector2(0, 48)
 	lewati.pressed.connect(func(): muat(indeks + 1))
 	bar.add_child(lewati)
@@ -76,7 +76,7 @@ func _ready() -> void:
 	_bangun_toast()
 	_bangun_overlay()
 
-	daftar = SoalBank.semua()
+	daftar = ProtoSoalBank.semua()
 	muat(0)
 	if OS.get_cmdline_user_args().has("--autotest"):
 		_autotest.call_deferred()
@@ -94,9 +94,9 @@ func _bangun_toast() -> void:
 	toast = PanelContainer.new()
 	toast.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	toast.add_theme_stylebox_override("panel", UiTheme.kotak(UiTheme.UNGU, 14, 3, UiTheme.KUNING, 14))
+	toast.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(ProtoUiTheme.UNGU, 14, 3, ProtoUiTheme.KUNING, 14))
 	toast.modulate.a = 0.0
-	toast_label = UiTheme.label("", 20, UiTheme.KREM)
+	toast_label = ProtoUiTheme.label("", 20, ProtoUiTheme.KREM)
 	toast.add_child(toast_label)
 	lapis.add_child(toast)
 
@@ -114,19 +114,19 @@ func _bangun_overlay() -> void:
 	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(tengah)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.kotak(UiTheme.KREM, 22, 5, UiTheme.KUNING, 24))
+	panel.add_theme_stylebox_override("panel", ProtoUiTheme.kotak(ProtoUiTheme.KREM, 22, 5, ProtoUiTheme.KUNING, 24))
 	tengah.add_child(panel)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 18)
 	panel.add_child(h)
-	ov_mimo = MimoGambar.new()
+	ov_mimo = ProtoMimoGambar.new()
 	ov_mimo.custom_minimum_size = Vector2(110, 130)
 	ov_mimo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(ov_mimo)
 	var vv := VBoxContainer.new()
 	vv.add_theme_constant_override("separation", 12)
 	h.add_child(vv)
-	ov_judul = UiTheme.label("", 34, UiTheme.UNGU)
+	ov_judul = ProtoUiTheme.label("", 34, ProtoUiTheme.UNGU)
 	vv.add_child(ov_judul)
 	ov_pesan = RichTextLabel.new()
 	ov_pesan.bbcode_enabled = true
@@ -136,7 +136,7 @@ func _bangun_overlay() -> void:
 	ov_pesan.add_theme_font_size_override("bold_font_size", 21)
 	ov_pesan.add_theme_font_size_override("italics_font_size", 21)
 	vv.add_child(ov_pesan)
-	ov_tombol = UiTheme.tombol("", UiTheme.TOSKA, 24)
+	ov_tombol = ProtoUiTheme.tombol("", ProtoUiTheme.TOSKA, 24)
 	ov_tombol.size_flags_horizontal = Control.SIZE_SHRINK_END
 	ov_tombol.custom_minimum_size.x = 260
 	ov_tombol.pressed.connect(_tombol_overlay)
@@ -145,7 +145,7 @@ func _bangun_overlay() -> void:
 
 func muat(i: int) -> void:
 	indeks = wrapi(i, 0, daftar.size())
-	soal = SoalBank.siapkan(daftar[indeks])
+	soal = ProtoSoalBank.siapkan(daftar[indeks])
 	percobaan = 0
 	selesai = false
 	overlay.visible = false
@@ -153,9 +153,9 @@ func muat(i: int) -> void:
 	if mode:
 		mode.queue_free()
 	if soal.mode == "blok":
-		mode = ModeBlok.new().setup(soal)
+		mode = ProtoModeBlok.new().setup(soal)
 	else:
-		mode = ModeKartu.new().setup(soal)
+		mode = ProtoModeKartu.new().setup(soal)
 	mode.dijawab.connect(_saat_dijawab)
 	mode.pesan.connect(tampilkan_pesan)
 	mode.kunci.connect(func(aktif): penghalang.visible = aktif)
@@ -189,7 +189,7 @@ func _saat_dijawab(benar: bool, pesan: String) -> void:
 
 func _overlay(judul: String, pesan: String, tombol: String, aksi: String, ekspresi: String) -> void:
 	ov_judul.text = judul
-	ov_judul.add_theme_color_override("font_color", UiTheme.TOSKA.darkened(0.2) if ekspresi == "senang" else UiTheme.MAWAR.darkened(0.1))
+	ov_judul.add_theme_color_override("font_color", ProtoUiTheme.TOSKA.darkened(0.2) if ekspresi == "senang" else ProtoUiTheme.MAWAR.darkened(0.1))
 	ov_pesan.text = pesan
 	ov_tombol.text = tombol
 	ov_mimo.ekspresi = ekspresi
@@ -254,15 +254,15 @@ func _autotest() -> void:
 		if i in [0, 3, 4, 8]:
 			_hasil_uji = null
 			if soal.mode == "blok":
-				var b := Blok.new().setup("tambah", soal)
+				var b := ProtoBlok.new().setup("tambah", soal)
 				b.atur("jumlah", 10)
 				mode.zona.tambah_blok(b)
-				mode.zona.tambah_blok(Blok.new().setup("jawab", soal))
+				mode.zona.tambah_blok(ProtoBlok.new().setup("jawab", soal))
 				mode.jalankan()
 			else:
 				var ks: Array = mode.kartu_semua.values()
 				for s in mode.slots:
-					var salah_k: Kartu = ks.filter(func(k): return k.id != s.jawaban and k.get_parent() is not SlotKartu)[0]
+					var salah_k: ProtoKartu = ks.filter(func(k): return k.id != s.jawaban and k.get_parent() is not ProtoSlotKartu)[0]
 					s.terima_kartu(salah_k)
 				mode.periksa_jawaban()
 			var r1 = await _tunggu_hasil()

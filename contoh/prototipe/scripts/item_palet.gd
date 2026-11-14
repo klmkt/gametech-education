@@ -1,15 +1,15 @@
-class_name ItemPalet
+class_name ProtoItemPalet
 extends Button
 ## Blok di palet. Seret ke ruang susun, atau ketuk untuk menaruhnya di akhir.
 
 var tipe := ""
-var zona: ZonaBlok
+var zona: ProtoZonaBlok
 
 
-func setup(p_tipe: String, p_zona: ZonaBlok) -> ItemPalet:
+func setup(p_tipe: String, p_zona: ProtoZonaBlok) -> ProtoItemPalet:
 	tipe = p_tipe
 	zona = p_zona
-	var info: Dictionary = Blok.INFO[tipe]
+	var info: Dictionary = ProtoBlok.INFO[tipe]
 	var warna: Color = info.warna
 	text = "%s   %s" % [info.ikon, info.nama]
 	alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -18,9 +18,9 @@ func setup(p_tipe: String, p_zona: ZonaBlok) -> ItemPalet:
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
 	custom_minimum_size = Vector2(0, 48)
 	add_theme_font_size_override("font_size", 20)
-	add_theme_stylebox_override("normal", UiTheme.kotak(warna, 12, 3, warna.darkened(0.35), 8))
-	add_theme_stylebox_override("hover", UiTheme.kotak(warna.lightened(0.12), 12, 3, warna.darkened(0.35), 8))
-	add_theme_stylebox_override("pressed", UiTheme.kotak(warna.darkened(0.1), 12, 3, warna.darkened(0.35), 8))
+	add_theme_stylebox_override("normal", ProtoUiTheme.kotak(warna, 12, 3, warna.darkened(0.35), 8))
+	add_theme_stylebox_override("hover", ProtoUiTheme.kotak(warna.lightened(0.12), 12, 3, warna.darkened(0.35), 8))
+	add_theme_stylebox_override("pressed", ProtoUiTheme.kotak(warna.darkened(0.1), 12, 3, warna.darkened(0.35), 8))
 	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
 		add_theme_color_override(k, Color.WHITE)
 	add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.45))
@@ -30,7 +30,7 @@ func setup(p_tipe: String, p_zona: ZonaBlok) -> ItemPalet:
 
 
 func _get_drag_data(_p: Vector2) -> Variant:
-	var pv := Blok.new().setup(tipe, zona.soal)
+	var pv := ProtoBlok.new().setup(tipe, zona.soal)
 	pv.modulate.a = 0.85
 	set_drag_preview(pv)
 	return {"jenis_drag": "palet", "tipe": tipe}
