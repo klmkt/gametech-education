@@ -1,4 +1,4 @@
-class_name ZonaBlok
+class_name ProtoZonaBlok
 extends PanelContainer
 ## Tempat menaruh blok: ruang susun (dalam = false) atau isi blok Ulangi (dalam = true).
 ## Blok Ulangi tidak boleh masuk ke Ulangi lain (satu tingkat saja).
@@ -14,7 +14,7 @@ func _init(p_dalam: bool = false) -> void:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 6)
 		box = h
-		add_theme_stylebox_override("panel", UiTheme.kotak(Color(1, 1, 1, 0.3), 10, 2, Color(1, 1, 1, 0.75), 4))
+		add_theme_stylebox_override("panel", ProtoUiTheme.kotak(Color(1, 1, 1, 0.3), 10, 2, Color(1, 1, 1, 0.75), 4))
 		custom_minimum_size = Vector2(130, 52)
 	else:
 		var f := HFlowContainer.new()
@@ -32,7 +32,7 @@ func _init(p_dalam: bool = false) -> void:
 
 
 func daftar_blok() -> Array:
-	return box.get_children().filter(func(c): return c is Blok and not c.is_queued_for_deletion())
+	return box.get_children().filter(func(c): return c is ProtoBlok and not c.is_queued_for_deletion())
 
 
 func ke_program() -> Array:
@@ -46,7 +46,7 @@ func boleh(data: Variant) -> bool:
 		"palet":
 			return not (dalam and data.tipe == "ulangi")
 		"blok":
-			var b: Blok = data.blok
+			var b: ProtoBlok = data.blok
 			return not (dalam and b.tipe == "ulangi")
 	return false
 
@@ -60,9 +60,9 @@ func _drop_data(_p: Vector2, data: Variant) -> void:
 
 
 func sisipkan(data: Dictionary, indeks: int) -> void:
-	var b: Blok
+	var b: ProtoBlok
 	if data.jenis_drag == "palet":
-		b = Blok.new().setup(data.tipe, soal)
+		b = ProtoBlok.new().setup(data.tipe, soal)
 	else:
 		b = data.blok
 		if b.get_parent() == box and indeks > b.get_index():
@@ -71,7 +71,7 @@ func sisipkan(data: Dictionary, indeks: int) -> void:
 	tambah_blok(b, indeks)
 
 
-func tambah_blok(b: Blok, indeks: int = -1) -> void:
+func tambah_blok(b: ProtoBlok, indeks: int = -1) -> void:
 	box.add_child(b)
 	if indeks >= 0:
 		box.move_child(b, mini(indeks, box.get_child_count() - 1))
@@ -91,4 +91,4 @@ func _draw() -> void:
 	if dalam:
 		draw_string(f, Vector2(10, size.y / 2.0 + 6), "taruh blok", HORIZONTAL_ALIGNMENT_LEFT, size.x - 20, 16, Color(1, 1, 1, 0.85))
 	else:
-		draw_string(f, Vector2(12, 40), "Seret blok dari palet ke sini, atau ketuk bloknya. Blok dijalankan dari kiri ke kanan.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 24, 20, Color(UiTheme.TEKS, 0.45))
+		draw_string(f, Vector2(12, 40), "Seret blok dari palet ke sini, atau ketuk bloknya. Blok dijalankan dari kiri ke kanan.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 24, 20, Color(ProtoUiTheme.TEKS, 0.45))

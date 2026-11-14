@@ -1,4 +1,4 @@
-class_name GambarObjek
+class_name ProtoGambarObjek
 extends RefCounted
 ## Menggambar objek soal (kue, wortel, apel, cangkir) langsung dengan API _draw.
 ## Pengganti sementara sprite dari 2D artist.

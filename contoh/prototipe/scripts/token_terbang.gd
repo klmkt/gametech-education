@@ -1,4 +1,4 @@
-class_name TokenTerbang
+class_name ProtoTokenTerbang
 extends Control
 ## Satu objek yang sedang bergerak antarwadah selama animasi.
 
@@ -10,4 +10,4 @@ func _init() -> void:
 
 
 func _draw() -> void:
-	GambarObjek.gambar(self, objek, size / 2.0, size.x * 0.9)
+	ProtoGambarObjek.gambar(self, objek, size / 2.0, size.x * 0.9)

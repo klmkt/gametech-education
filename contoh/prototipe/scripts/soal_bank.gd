@@ -1,4 +1,4 @@
-class_name SoalBank
+class_name ProtoSoalBank
 extends RefCounted
 ## Data soal prototipe (4 Matematika mode blok, 6 Bahasa Indonesia mode kartu)
 ## plus pengacak angka. Nanti bisa dipindah ke Resource SoalData (.tres).

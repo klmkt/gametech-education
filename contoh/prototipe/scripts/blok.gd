@@ -1,4 +1,4 @@
-class_name Blok
+class_name ProtoBlok
 extends PanelContainer
 ## Satu blok perintah di ruang susun. Bisa diseret, angkanya diatur dengan + / -,
 ## wadahnya diganti dengan diketuk. Blok Ulangi punya ZonaBlok di dalamnya.
@@ -15,14 +15,14 @@ static var INFO := {
 var tipe := ""
 var soal: Dictionary = {}
 var nilai: Dictionary = {}
-var zona_dalam: ZonaBlok = null
+var zona_dalam: ProtoZonaBlok = null
 var _isi: HBoxContainer
 var _widget: Dictionary = {}
 var _gaya_biasa: StyleBoxFlat
 var _gaya_sorot: StyleBoxFlat
 
 
-func setup(p_tipe: String, p_soal: Dictionary) -> Blok:
+func setup(p_tipe: String, p_soal: Dictionary) -> ProtoBlok:
 	tipe = p_tipe
 	soal = p_soal
 	var ids := _ids()
@@ -53,8 +53,8 @@ func _nama_wadah(id: String) -> String:
 func _bangun() -> void:
 	var info: Dictionary = INFO[tipe]
 	var warna: Color = info.warna
-	_gaya_biasa = UiTheme.kotak(warna, 12, 3, warna.darkened(0.35), 6)
-	_gaya_sorot = UiTheme.kotak(warna.lightened(0.2), 12, 5, UiTheme.KUNING, 6)
+	_gaya_biasa = ProtoUiTheme.kotak(warna, 12, 3, warna.darkened(0.35), 6)
+	_gaya_sorot = ProtoUiTheme.kotak(warna.lightened(0.2), 12, 5, ProtoUiTheme.KUNING, 6)
 	add_theme_stylebox_override("panel", _gaya_biasa)
 	custom_minimum_size = Vector2(0, 60)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -88,7 +88,7 @@ func _bangun() -> void:
 		"ulangi":
 			_angka("n", 1, 10)
 			_teks("kali")
-			zona_dalam = ZonaBlok.new(true)
+			zona_dalam = ProtoZonaBlok.new(true)
 			zona_dalam.soal = soal
 			_isi.add_child(zona_dalam)
 	var hapus := Button.new()
@@ -100,7 +100,7 @@ func _bangun() -> void:
 	hapus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hapus.add_theme_font_size_override("font_size", 16)
 	for k in ["normal", "hover", "pressed"]:
-		hapus.add_theme_stylebox_override(k, UiTheme.kotak(Color(0, 0, 0, 0.22 if k == "normal" else 0.4), 17, 0, Color.TRANSPARENT, 2))
+		hapus.add_theme_stylebox_override(k, ProtoUiTheme.kotak(Color(0, 0, 0, 0.22 if k == "normal" else 0.4), 17, 0, Color.TRANSPARENT, 2))
 	hapus.pressed.connect(queue_free)
 	_isi.add_child(hapus)
 
@@ -124,17 +124,17 @@ func _tombol_kecil(t: String) -> Button:
 	b.custom_minimum_size = Vector2(40, 42)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.add_theme_font_size_override("font_size", 22)
-	b.add_theme_stylebox_override("normal", UiTheme.kotak(Color(1, 1, 1, 0.25), 10, 0, Color.TRANSPARENT, 2))
-	b.add_theme_stylebox_override("hover", UiTheme.kotak(Color(1, 1, 1, 0.4), 10, 0, Color.TRANSPARENT, 2))
-	b.add_theme_stylebox_override("pressed", UiTheme.kotak(Color(1, 1, 1, 0.55), 10, 0, Color.TRANSPARENT, 2))
+	b.add_theme_stylebox_override("normal", ProtoUiTheme.kotak(Color(1, 1, 1, 0.25), 10, 0, Color.TRANSPARENT, 2))
+	b.add_theme_stylebox_override("hover", ProtoUiTheme.kotak(Color(1, 1, 1, 0.4), 10, 0, Color.TRANSPARENT, 2))
+	b.add_theme_stylebox_override("pressed", ProtoUiTheme.kotak(Color(1, 1, 1, 0.55), 10, 0, Color.TRANSPARENT, 2))
 	return b
 
 
 func _angka(kunci: String, mn: int, mx: int) -> void:
 	var kurang := _tombol_kecil("-")
 	var l := Label.new()
-	l.add_theme_stylebox_override("normal", UiTheme.kotak(UiTheme.KREM, 8, 0, Color.TRANSPARENT, 4))
-	l.add_theme_color_override("font_color", UiTheme.TEKS)
+	l.add_theme_stylebox_override("normal", ProtoUiTheme.kotak(ProtoUiTheme.KREM, 8, 0, Color.TRANSPARENT, 4))
+	l.add_theme_color_override("font_color", ProtoUiTheme.TEKS)
 	l.add_theme_font_size_override("font_size", 22)
 	l.custom_minimum_size = Vector2(38, 42)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -162,11 +162,11 @@ func _pilih_wadah(kunci: String) -> void:
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = "Ketuk untuk ganti wadah"
 	b.add_theme_font_size_override("font_size", 18)
-	b.add_theme_stylebox_override("normal", UiTheme.kotak(UiTheme.KREM, 8, 0, Color.TRANSPARENT, 8))
-	b.add_theme_stylebox_override("hover", UiTheme.kotak(Color.WHITE, 8, 0, Color.TRANSPARENT, 8))
-	b.add_theme_stylebox_override("pressed", UiTheme.kotak(UiTheme.KUNING, 8, 0, Color.TRANSPARENT, 8))
+	b.add_theme_stylebox_override("normal", ProtoUiTheme.kotak(ProtoUiTheme.KREM, 8, 0, Color.TRANSPARENT, 8))
+	b.add_theme_stylebox_override("hover", ProtoUiTheme.kotak(Color.WHITE, 8, 0, Color.TRANSPARENT, 8))
+	b.add_theme_stylebox_override("pressed", ProtoUiTheme.kotak(ProtoUiTheme.KUNING, 8, 0, Color.TRANSPARENT, 8))
 	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
-		b.add_theme_color_override(k, UiTheme.TEKS)
+		b.add_theme_color_override(k, ProtoUiTheme.TEKS)
 	b.text = _nama_wadah(nilai[kunci]) + " v"
 	b.pressed.connect(_ganti_wadah.bind(kunci))
 	_isi.add_child(b)
@@ -206,7 +206,7 @@ func ke_program() -> Dictionary:
 # ---------------------------------------------------------------- seret & lepas
 
 func _get_drag_data(_p: Vector2) -> Variant:
-	var pv := Blok.new().setup(tipe, soal)
+	var pv := ProtoBlok.new().setup(tipe, soal)
 	for k in nilai:
 		pv.atur(k, nilai[k])
 	pv.modulate.a = 0.85
@@ -214,11 +214,11 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	return {"jenis_drag": "blok", "blok": self}
 
 
-func _zona() -> ZonaBlok:
+func _zona() -> ProtoZonaBlok:
 	var p := get_parent()
-	while p != null and not (p is ZonaBlok):
+	while p != null and not (p is ProtoZonaBlok):
 		p = p.get_parent()
-	return p as ZonaBlok
+	return p as ProtoZonaBlok
 
 
 func _can_drop_data(_p: Vector2, data: Variant) -> bool:

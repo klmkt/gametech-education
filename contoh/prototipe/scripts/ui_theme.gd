@@ -1,4 +1,4 @@
-class_name UiTheme
+class_name ProtoUiTheme
 extends RefCounted
 ## Palet warna dan pembuat gaya UI. Semua aset prototipe digambar dari kode.
 

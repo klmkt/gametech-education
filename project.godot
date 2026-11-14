@@ -13,7 +13,6 @@ config_version=5
 config/name="gametech-education"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
-run/main_scene="res://scenes/gameplay.tscn"
 
 [display]
 

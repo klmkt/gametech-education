@@ -1,4 +1,4 @@
-class_name KolamKartu
+class_name ProtoKolamKartu
 extends PanelContainer
 ## Tempat kartu yang belum dipakai. Kartu bisa diseret kembali ke sini.
 
@@ -13,7 +13,7 @@ func _init() -> void:
 	add_child(box)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_theme_stylebox_override("panel", UiTheme.kotak(Color(0.12, 0.08, 0.22, 0.55), 14, 0, Color.TRANSPARENT, 12))
+	add_theme_stylebox_override("panel", ProtoUiTheme.kotak(Color(0.12, 0.08, 0.22, 0.55), 14, 0, Color.TRANSPARENT, 12))
 
 
 func _can_drop_data(_p: Vector2, data: Variant) -> bool:
@@ -24,8 +24,8 @@ func _drop_data(_p: Vector2, data: Variant) -> void:
 	terima_kartu(data.kartu)
 
 
-func terima_kartu(k: Kartu) -> void:
-	var slot := k.get_parent() as SlotKartu
+func terima_kartu(k: ProtoKartu) -> void:
+	var slot := k.get_parent() as ProtoSlotKartu
 	if slot:
 		if slot.terkunci:
 			return

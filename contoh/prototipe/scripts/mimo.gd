@@ -1,4 +1,4 @@
-class_name MimoGambar
+class_name ProtoMimoGambar
 extends Control
 ## Mimo, kelinci penjaga waktu, digambar dari bentuk dasar (pengganti potret dari artist).
 
@@ -36,8 +36,8 @@ func _draw() -> void:
 	_elips(c + Vector2(0, 36), Vector2(30, 18), bulu.darkened(0.06))
 	draw_circle(c, 32, bulu)
 	# dasi kupu-kupu toska
-	draw_colored_polygon(PackedVector2Array([c + Vector2(0, 30), c + Vector2(-14, 22), c + Vector2(-14, 38)]), UiTheme.TOSKA)
-	draw_colored_polygon(PackedVector2Array([c + Vector2(0, 30), c + Vector2(14, 22), c + Vector2(14, 38)]), UiTheme.TOSKA)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, 30), c + Vector2(-14, 22), c + Vector2(-14, 38)]), ProtoUiTheme.TOSKA)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, 30), c + Vector2(14, 22), c + Vector2(14, 38)]), ProtoUiTheme.TOSKA)
 	# mata
 	if ekspresi == "senang":
 		draw_arc(c + Vector2(-11, -2), 6, PI + 0.3, TAU - 0.3, 8, garis, 3)

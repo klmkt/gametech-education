@@ -1,4 +1,4 @@
-class_name PanelPalet
+class_name ProtoPanelPalet
 extends PanelContainer
 ## Panel palet. Blok dari ruang susun yang diseret ke sini akan dibuang.
 
