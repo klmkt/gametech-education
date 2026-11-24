@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_pc3fk"]
+
+[resource]
+script = ExtResource("1_pc3fk")
+id = "M-03-03"
+level = 3
+urutan = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Kue untuk Empat Piring"
+penjelasan = "{a} + {b} = {total} kue. {total} dibagi 4 = {per} kue di setiap piring."
+hint = Array[String](["Langkah 1: kue bertambah. Langkah 2: kue dibagi ke 4 piring."])
+teks = "Di meja ada {a} kue. Mimo memanggang {b} kue lagi dan menaruhnya di meja. Lalu semua kue dibagi rata ke 4 piring. Berapa kue di setiap piring?"
+tip = "Kumpulkan dulu semua kue di meja, baru dibagi."
+parameter = {
+"a": [4, 10],
+"b": [2, 10]
+}
+turunan = {
+"per": "(a + b) / 4",
+"total": "a + b"
+}
+syarat = "(a + b) % 4 == 0"
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}, {
+"id": "piring_1",
+"jenis": "piring",
+"nama": "Piring 1"
+}, {
+"id": "piring_2",
+"jenis": "piring",
+"nama": "Piring 2"
+}, {
+"id": "piring_3",
+"jenis": "piring",
+"nama": "Piring 3"
+}, {
+"id": "piring_4",
+"jenis": "piring",
+"nama": "Piring 4"
+}]
+isi_awal = {
+"meja": "a"
+}
+palet = Array[String](["tambah", "ambil", "bagi_rata", "ulangi", "jawab"])
+maks_blok = 5
+cek = "meja == 0 and piring_1 == per and piring_2 == per and piring_3 == per and piring_4 == per"
+solusi = [{
+"jumlah": "b",
+"tipe": "tambah",
+"wadah": "meja"
+}, {
+"dari": "meja",
+"n": "4",
+"tipe": "bagi_rata"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"bagi_rata": 2,
+"jawab": 3,
+"tambah": 1
+}
+kalimat_penting = Array[int]([0, 1, 2])

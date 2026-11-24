@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Resource" path="res://data/bacaan/teko_biru_nenek.tres" id="1_q4ql4"]
+[ext_resource type="Script" path="res://core/soal_data.gd" id="2_od18n"]
+
+[resource]
+script = ExtResource("2_od18n")
+id = "B-05-01"
+level = 5
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+mode = "kartu"
+judul = "Urutan Kejadian"
+penjelasan = "Urutannya: Mimo menyuruh mengambil teko, kaki tergelincir, aku mengaku, lalu tutup teko direkatkan. Kartu 'menyembunyikan teko' salah karena tokoh hanya [i]ingin[/i] menyembunyikan, tidak melakukannya."
+hint = Array[String](["Cari kalimat yang menceritakan setiap kejadian. Kejadian di paragraf awal terjadi lebih dulu."])
+bacaan = ExtResource("1_q4ql4")
+pertanyaan = "Susun urutan kejadian dalam cerita! Seret kartu ke slot 1 sampai 4."
+slot = [{
+"jawaban": "B",
+"label": "1"
+}, {
+"jawaban": "A",
+"label": "2"
+}, {
+"jawaban": "C",
+"label": "3"
+}, {
+"jawaban": "D",
+"label": "4"
+}]
+kartu = [{
+"bukti": "Kakiku tergelincir.",
+"id": "A",
+"teks": "Kakiku tergelincir dan teko jatuh."
+}, {
+"bukti": "Mimo menyuruhku mengambil teko biru.",
+"id": "B",
+"teks": "Mimo menyuruhku mengambil teko biru."
+}, {
+"bukti": "Aku membawa teko itu kepada Mimo.",
+"id": "C",
+"teks": "Aku mengaku kepada Mimo."
+}, {
+"bukti": "Kami merekatkan tutup teko dengan lem khusus.",
+"id": "D",
+"teks": "Kami merekatkan tutup teko bersama."
+}, {
+"bukti": "",
+"id": "E",
+"teks": "Aku menyembunyikan teko di lemari."
+}]

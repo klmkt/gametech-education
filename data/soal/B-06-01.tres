@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Resource" path="res://data/bacaan/dari_kebun_ke_cangkir.tres" id="1_0ecub"]
+[ext_resource type="Script" path="res://core/soal_data.gd" id="2_qr28c"]
+
+[resource]
+script = ExtResource("2_qr28c")
+id = "B-06-01"
+level = 6
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+mode = "kartu"
+judul = "Yang Dipetik Petani"
+penjelasan = "Informasinya tertulis di paragraf 2: pucuk dipetik bersama dua helai daun di bawahnya."
+hint = Array[String](["Baca paragraf 2. Apakah petani memetik semua daun?"])
+bacaan = ExtResource("1_0ecub")
+pertanyaan = "Bagian tanaman apa yang dipetik petani?"
+slot = [{
+"jawaban": "pucuk",
+"label": "Yang dipetik"
+}]
+kartu = [{
+"bukti": "Biasanya pucuk dipetik bersama dua helai daun di bawahnya.",
+"id": "pucuk",
+"teks": "Pucuk muda dan dua helai daun di bawahnya"
+}, {
+"bukti": "",
+"id": "semua",
+"teks": "Semua daun"
+}, {
+"bukti": "",
+"id": "batang",
+"teks": "Batang muda"
+}, {
+"bukti": "",
+"id": "akar",
+"teks": "Akar"
+}]

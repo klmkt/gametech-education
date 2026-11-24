@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_lx335"]
+
+[resource]
+script = ExtResource("1_lx335")
+id = "M-03-01"
+level = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Cangkir untuk Tamu"
+penjelasan = "{total} cangkir dibagi rata ke 3 nampan = {x} cangkir di setiap nampan."
+hint = Array[String](["Cangkir dibagi ke berapa nampan?"])
+teks = "Ada {total} cangkir teh di meja. Mimo membagi rata semua cangkir ke 3 nampan untuk para tamu. Berapa cangkir di setiap nampan?"
+tip = "Blok baru: Bagi rata! Blok ini membagi isi satu wadah sama banyak ke wadah lain."
+parameter = {
+"x": [2, 6]
+}
+turunan = {
+"total": "x * 3"
+}
+objek = "cangkir"
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}, {
+"id": "nampan_1",
+"jenis": "nampan",
+"nama": "Nampan 1"
+}, {
+"id": "nampan_2",
+"jenis": "nampan",
+"nama": "Nampan 2"
+}, {
+"id": "nampan_3",
+"jenis": "nampan",
+"nama": "Nampan 3"
+}]
+isi_awal = {
+"meja": "total"
+}
+palet = Array[String](["tambah", "bagi_rata", "jawab"])
+maks_blok = 4
+cek = "meja == 0 and nampan_1 == x and nampan_2 == x and nampan_3 == x"
+solusi = [{
+"dari": "meja",
+"n": "3",
+"tipe": "bagi_rata"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"bagi_rata": 1,
+"jawab": 2
+}
+kalimat_penting = Array[int]([0, 1])

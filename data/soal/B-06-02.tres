@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Resource" path="res://data/bacaan/dari_kebun_ke_cangkir.tres" id="1_1hat3"]
+[ext_resource type="Script" path="res://core/soal_data.gd" id="2_svdiu"]
+
+[resource]
+script = ExtResource("2_svdiu")
+id = "B-06-02"
+level = 6
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+mode = "kartu"
+judul = "Ide Pokok"
+penjelasan = "Ide pokok adalah gagasan utama satu paragraf. Kartu 'Teh adalah minuman hangat' hanya kalimat pembuka, bukan ide pokok."
+hint = Array[String](["Ide pokok adalah gagasan utama satu paragraf. Kalimat pembuka belum tentu ide pokok."])
+bacaan = ExtResource("1_1hat3")
+pertanyaan = "Tentukan ide pokok paragraf 1, 2, dan 3!"
+slot = [{
+"jawaban": "p1",
+"label": "Paragraf 1"
+}, {
+"jawaban": "p2",
+"label": "Paragraf 2"
+}, {
+"jawaban": "p3",
+"label": "Paragraf 3"
+}]
+kartu = [{
+"bukti": "Tanaman ini tumbuh baik di dataran tinggi.",
+"id": "p1",
+"teks": "Tanaman teh tumbuh baik di dataran tinggi."
+}, {
+"bukti": "Mereka hanya memetik pucuk yang masih muda.",
+"id": "p2",
+"teks": "Petani hanya memetik pucuk teh yang muda."
+}, {
+"bukti": "Setelah dipetik, daun teh dibawa ke pabrik.",
+"id": "p3",
+"teks": "Daun teh diolah di pabrik sebelum diseduh."
+}, {
+"bukti": "",
+"id": "x",
+"teks": "Teh adalah minuman hangat yang disukai banyak orang."
+}]

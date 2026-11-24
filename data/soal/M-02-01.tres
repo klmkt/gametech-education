@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_xjf5w"]
+
+[resource]
+script = ExtResource("1_xjf5w")
+id = "M-02-01"
+level = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Panen Apel"
+penjelasan = "{n} pohon x {k} apel = {hasil} apel. Perkalian adalah penjumlahan yang diulang."
+hint = Array[String](["Memetik {k} apel dari {n} pohon berarti menambah {k} apel sebanyak {n} kali."])
+teks = "Di Hutan Angka ada {n} pohon apel. Mimo memetik {k} apel dari setiap pohon dan memasukkan semuanya ke keranjang. Berapa apel di keranjang sekarang?"
+tip = "Blok baru: Ulangi! Taruh blok Tambah di dalam kotak Ulangi, lalu atur berapa kali diulang."
+parameter = {
+"k": [2, 6],
+"n": [3, 5]
+}
+turunan = {
+"hasil": "n * k"
+}
+objek = "apel"
+wadah = [{
+"id": "keranjang",
+"jenis": "keranjang",
+"nama": "Keranjang"
+}]
+palet = Array[String](["tambah", "ulangi", "jawab"])
+maks_blok = 4
+cek = "keranjang == n * k"
+solusi = [{
+"isi": [{
+"jumlah": "k",
+"tipe": "tambah",
+"wadah": "keranjang"
+}],
+"n": "n",
+"tipe": "ulangi"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 2,
+"tambah": 1,
+"ulangi": 0
+}
+kalimat_penting = Array[int]([0, 1])

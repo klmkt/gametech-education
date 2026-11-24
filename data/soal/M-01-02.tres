@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_mu33y"]
+
+[resource]
+script = ExtResource("1_mu33y")
+id = "M-01-02"
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Apel untuk Tupai"
+penjelasan = "Apel di piring berkurang {b}. Jadi {a} - {b} = {hasil} apel."
+hint = Array[String](["Apel yang dimakan keluar dari piring. Blok mana yang mengeluarkan objek?"])
+teks = "Ada {a} apel di piring. Tupai Kecil memakan {b} apel. Berapa apel yang tersisa di piring?"
+tip = "Kalau apel dimakan, apel di piring bertambah atau berkurang? Pilih blok yang cocok."
+parameter = {
+"a": [6, 10],
+"b": [2, 5]
+}
+turunan = {
+"hasil": "a - b"
+}
+objek = "apel"
+wadah = [{
+"id": "piring",
+"jenis": "piring",
+"nama": "Piring"
+}]
+isi_awal = {
+"piring": "a"
+}
+palet = Array[String](["tambah", "ambil", "jawab"])
+maks_blok = 4
+cek = "piring == a - b"
+solusi = [{
+"jumlah": "b",
+"tipe": "ambil",
+"wadah": "piring"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"ambil": 1,
+"jawab": 2
+}
+kalimat_penting = Array[int]([0, 1])

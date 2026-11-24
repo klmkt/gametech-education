@@ -10,9 +10,19 @@ config_version=5
 
 [application]
 
-config/name="gametech-education"
+config/name="Wonderland: Blok Ajaib"
+config/description="Puzzle edukasi blok untuk latihan numerasi dan literasi SD kelas 4-6."
+run/main_scene="res://scenes/layar/Menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.137, 0.086, 0.251, 1)
 config/icon="res://icon.svg"
+
+[autoload]
+
+SoalDB="*res://autoload/soal_db.gd"
+GameState="*res://autoload/game_state.gd"
+Sfx="*res://autoload/sfx.gd"
+PutarHp="*res://scenes/layar/PutarHp.tscn"
 
 [display]
 
@@ -22,16 +32,16 @@ window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
 [input_devices]
 
 pointing/emulate_mouse_from_touch=true
 
-[physics]
-
-3d/physics_engine="Jolt Physics"
-
 [rendering]
 
-rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.137, 0.086, 0.251, 1)

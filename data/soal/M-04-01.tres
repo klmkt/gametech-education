@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_78hyf"]
+
+[resource]
+script = ExtResource("1_78hyf")
+id = "M-04-01"
+level = 4
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Apel Mimo dan Tupai"
+penjelasan = "Keranjang Mimo: {a} - {b} = {sisa} apel. Keranjang Tupai: {b} + {c} = {tupai} apel."
+hint = Array[String](["Apel yang diberikan berpindah dari keranjang Mimo ke keranjang Tupai."])
+teks = "Keranjang Mimo berisi {a} apel, sedangkan keranjang Tupai masih kosong. Mimo memberikan {b} apel kepada Tupai. Lalu Tupai memetik {c} apel lagi untuk keranjangnya sendiri. Berapa apel di setiap keranjang sekarang?"
+tip = "Blok baru: Pindahkan! Blok ini memindahkan objek dari satu wadah ke wadah lain."
+parameter = {
+"a": [6, 10],
+"b": [2, 5],
+"c": [1, 4]
+}
+turunan = {
+"sisa": "a - b",
+"tupai": "b + c"
+}
+objek = "apel"
+wadah = [{
+"id": "keranjang_mimo",
+"jenis": "keranjang",
+"nama": "Keranjang Mimo"
+}, {
+"id": "keranjang_tupai",
+"jenis": "keranjang",
+"nama": "Keranjang Tupai"
+}]
+isi_awal = {
+"keranjang_mimo": "a"
+}
+palet = Array[String](["tambah", "ambil", "pindahkan", "bagi_rata", "ulangi", "jawab"])
+maks_blok = 6
+cek = "keranjang_mimo == a - b and keranjang_tupai == b + c"
+solusi = [{
+"dari": "keranjang_mimo",
+"jumlah": "b",
+"ke": "keranjang_tupai",
+"tipe": "pindahkan"
+}, {
+"jumlah": "c",
+"tipe": "tambah",
+"wadah": "keranjang_tupai"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 3,
+"pindahkan": 1,
+"tambah": 2
+}
+kalimat_penting = Array[int]([0, 1, 2])

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/mode_kartu/mode_kartu.gd" id="1_skrip"]
+
+[node name="ModeKartu" type="HBoxContainer"]
+script = ExtResource("1_skrip")

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_nh6pt"]
+
+[resource]
+script = ExtResource("1_nh6pt")
+id = "M-02-03"
+level = 2
+urutan = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Wortel dari Kelinci Kecil"
+penjelasan = "{n} x {k} = {bawa} wortel dibawa kelinci. {a} + {bawa} = {hasil} wortel."
+hint = Array[String](["Ada {n} kelinci, masing-masing membawa {k} wortel. Wortel awal sudah ada di keranjang."])
+teks = "Di keranjang sudah ada {a} wortel. Lalu {n} kelinci kecil datang. Setiap kelinci membawa {k} wortel ke keranjang. Berapa wortel di keranjang sekarang?"
+tip = "Ingat, di keranjang sudah ada wortel sejak awal."
+parameter = {
+"a": [2, 5],
+"k": [2, 5],
+"n": [2, 4]
+}
+turunan = {
+"bawa": "n * k",
+"hasil": "a + n * k"
+}
+objek = "wortel"
+wadah = [{
+"id": "keranjang",
+"jenis": "keranjang",
+"nama": "Keranjang"
+}]
+isi_awal = {
+"keranjang": "a"
+}
+palet = Array[String](["tambah", "ambil", "ulangi", "jawab"])
+maks_blok = 5
+cek = "keranjang == a + n * k"
+solusi = [{
+"isi": [{
+"jumlah": "k",
+"tipe": "tambah",
+"wadah": "keranjang"
+}],
+"n": "n",
+"tipe": "ulangi"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 3,
+"tambah": 2,
+"ulangi": 1
+}
+kalimat_penting = Array[int]([0, 1, 2])

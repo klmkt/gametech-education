@@ -2,5 +2,15 @@
 .godot/
 /android/
 
+# Hasil build dan paket (CONTRACT §6)
+build/
+*.zip
+*.apk
+*.aab
+
+# Keystore Android dan rahasia
+*.keystore
+*.jks
+
 # Konfigurasi MCP lokal (berisi path Godot khusus tiap komputer)
 .mcp.json

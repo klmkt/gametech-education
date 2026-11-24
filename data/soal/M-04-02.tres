@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_m0jpm"]
+
+[resource]
+script = ExtResource("1_m0jpm")
+id = "M-04-02"
+level = 4
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Cangkir untuk Ratu"
+penjelasan = "{n} x {k} = {total} cangkir. {p} dipindahkan, jadi meja berisi {total} - {p} = {sisa} cangkir dan nampan berisi {p} cangkir."
+hint = Array[String](["{n} baris berisi {k} cangkir: pakai Ulangi. Lalu pindahkan {p} cangkir ke nampan."])
+teks = "Mimo menata cangkir di meja dalam {n} baris. Setiap baris berisi {k} cangkir. Lalu {p} cangkir dipindahkan ke nampan untuk Ratu. Berapa cangkir di meja dan berapa di nampan sekarang?"
+tip = "Susun cangkir baris demi baris dengan Ulangi, lalu pindahkan sebagian ke nampan."
+parameter = {
+"k": [3, 6],
+"n": [2, 4],
+"p": [2, 6]
+}
+turunan = {
+"sisa": "n * k - p",
+"total": "n * k"
+}
+syarat = "n * k - p > 0"
+objek = "cangkir"
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}, {
+"id": "nampan",
+"jenis": "nampan",
+"nama": "Nampan Ratu"
+}]
+palet = Array[String](["tambah", "ambil", "pindahkan", "bagi_rata", "ulangi", "jawab"])
+maks_blok = 6
+cek = "meja == n * k - p and nampan == p"
+solusi = [{
+"isi": [{
+"jumlah": "k",
+"tipe": "tambah",
+"wadah": "meja"
+}],
+"n": "n",
+"tipe": "ulangi"
+}, {
+"dari": "meja",
+"jumlah": "p",
+"ke": "nampan",
+"tipe": "pindahkan"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 3,
+"pindahkan": 2,
+"tambah": 1,
+"ulangi": 0
+}
+kalimat_penting = Array[int]([0, 1, 2])
