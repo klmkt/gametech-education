@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_tln38"]
+
+[resource]
+script = ExtResource("1_tln38")
+id = "M-01-01"
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Wortel Mimo"
+penjelasan = "Wortel di keranjang bertambah {b}. Jadi {a} + {b} = {hasil} wortel."
+hint = Array[String](["Berapa wortel yang dimasukkan Mimo ke keranjang?"])
+teks = "Di keranjang ada {a} wortel. Mimo memetik {b} wortel lagi dan memasukkannya ke keranjang. Berapa wortel di keranjang sekarang?"
+tip = "Halo, aku Mimo! Jam Teh Raksasa berhenti berdetik. Bantu aku memutarnya lagi dengan memecahkan soal, ya!"
+parameter = {
+"a": [2, 6],
+"b": [2, 5]
+}
+turunan = {
+"hasil": "a + b"
+}
+objek = "wortel"
+wadah = [{
+"id": "keranjang",
+"jenis": "keranjang",
+"nama": "Keranjang"
+}]
+isi_awal = {
+"keranjang": "a"
+}
+palet = Array[String](["tambah", "jawab"])
+maks_blok = 4
+cek = "keranjang == a + b"
+solusi = [{
+"jumlah": "b",
+"tipe": "tambah",
+"wadah": "keranjang"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 2,
+"tambah": 1
+}
+kalimat_penting = Array[int]([0, 1])

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Resource" path="res://data/bacaan/dari_kebun_ke_cangkir.tres" id="1_2p4t5"]
+[ext_resource type="Script" path="res://core/soal_data.gd" id="2_4xce0"]
+
+[resource]
+script = ExtResource("2_4xce0")
+id = "B-06-03"
+level = 6
+urutan = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+mode = "kartu"
+judul = "Bagan Perjalanan Teh"
+penjelasan = "Urutannya: dipetik, dilayukan, digulung, dikeringkan, lalu diseduh di rumah."
+hint = Array[String](["Baca paragraf 2 dan 3. Perhatikan kata penanda urutan: Setelah, Kemudian, Setelah itu."])
+bacaan = ExtResource("1_2p4t5")
+pertanyaan = "Lengkapi bagan perjalanan teh dari kebun ke cangkir!"
+slot = [{
+"jawaban": "petik",
+"label": "1"
+}, {
+"jawaban": "layu",
+"label": "2"
+}, {
+"jawaban": "gulung",
+"label": "3"
+}, {
+"jawaban": "kering",
+"label": "4"
+}, {
+"jawaban": "seduh",
+"label": "5"
+}]
+kartu = [{
+"bukti": "Setelah itu daun dikeringkan sampai renyah.",
+"id": "kering",
+"teks": "Dikeringkan"
+}, {
+"bukti": "Petani memetik daun teh dengan teliti.",
+"id": "petik",
+"teks": "Dipetik pucuknya"
+}, {
+"bukti": "Kemudian daun digulung dengan mesin.",
+"id": "gulung",
+"teks": "Digulung"
+}, {
+"bukti": "Di rumah, kita menyeduhnya dengan air panas.",
+"id": "seduh",
+"teks": "Diseduh"
+}, {
+"bukti": "Di sana daun dilayukan agar lemas.",
+"id": "layu",
+"teks": "Dilayukan"
+}]

@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_2jgb7"]
+
+[resource]
+script = ExtResource("1_2jgb7")
+id = "M-04-03"
+level = 4
+urutan = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Kue Pesta Teh"
+penjelasan = "{nampan} x {per_nampan} = {total} kue. {total} - {dimakan} = {sisa} kue. {sisa} dibagi 3 = {per} kue di setiap keranjang."
+hint = Array[String](["Berapa kue di setiap nampan? Mulai dengan Ulangi {nampan} kali."])
+teks = "Mimo memanggang {nampan} nampan kue. Setiap nampan berisi {per_nampan} kue. Sebanyak {dimakan} kue dimakan tamu pesta teh. Sisa kue dibagi rata ke dalam 3 keranjang. Berapa kue di setiap keranjang?"
+tip = "Soal ini punya tiga langkah: memanggang, dimakan, lalu dibagi. Kerjakan satu per satu, ya!"
+parameter = {
+"dimakan": [2, 9],
+"nampan": [3, 5],
+"per_nampan": [4, 8]
+}
+turunan = {
+"per": "(nampan * per_nampan - dimakan) / 3",
+"sisa": "nampan * per_nampan - dimakan",
+"total": "nampan * per_nampan"
+}
+syarat = "(nampan * per_nampan - dimakan) % 3 == 0 and nampan * per_nampan - dimakan > 0"
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}, {
+"id": "keranjang_1",
+"jenis": "keranjang",
+"nama": "Keranjang 1"
+}, {
+"id": "keranjang_2",
+"jenis": "keranjang",
+"nama": "Keranjang 2"
+}, {
+"id": "keranjang_3",
+"jenis": "keranjang",
+"nama": "Keranjang 3"
+}]
+palet = Array[String](["tambah", "ambil", "pindahkan", "bagi_rata", "ulangi", "jawab"])
+maks_blok = 6
+cek = "meja == 0 and keranjang_1 == per and keranjang_2 == per and keranjang_3 == per"
+solusi = [{
+"isi": [{
+"jumlah": "per_nampan",
+"tipe": "tambah",
+"wadah": "meja"
+}],
+"n": "nampan",
+"tipe": "ulangi"
+}, {
+"jumlah": "dimakan",
+"tipe": "ambil",
+"wadah": "meja"
+}, {
+"dari": "meja",
+"n": "3",
+"tipe": "bagi_rata"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"ambil": 2,
+"bagi_rata": 3,
+"jawab": 4,
+"tambah": 1,
+"ulangi": 0
+}
+kalimat_penting = Array[int]([0, 1, 2, 3])

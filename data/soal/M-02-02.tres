@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_l6nbl"]
+
+[resource]
+script = ExtResource("1_l6nbl")
+id = "M-02-02"
+level = 2
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Kue Setiap Hari"
+penjelasan = "{n} hari x {k} kue = {hasil} kue."
+hint = Array[String](["Berapa hari Mimo memanggang, dan berapa kue setiap harinya?"])
+teks = "Selama {n} hari, Mimo memanggang {k} kue setiap hari. Semua kue ditaruh di meja. Berapa kue di meja sekarang?"
+tip = "Memanggang setiap hari selama beberapa hari? Itu tugas blok Ulangi."
+parameter = {
+"k": [2, 5],
+"n": [3, 6]
+}
+turunan = {
+"hasil": "n * k"
+}
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}]
+palet = Array[String](["tambah", "ulangi", "jawab"])
+maks_blok = 4
+cek = "meja == n * k"
+solusi = [{
+"isi": [{
+"jumlah": "k",
+"tipe": "tambah",
+"wadah": "meja"
+}],
+"n": "n",
+"tipe": "ulangi"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"jawab": 2,
+"tambah": 0,
+"ulangi": 0
+}
+kalimat_penting = Array[int]([0, 1])

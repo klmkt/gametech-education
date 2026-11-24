@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BacaanData" format=3]
+
+[ext_resource type="Script" path="res://core/bacaan_data.gd" id="1_hn7gt"]
+
+[resource]
+script = ExtResource("1_hn7gt")
+judul = "Teko Biru Nenek"
+paragraf = Array[String](["Sore itu aku membantu Mimo di Kebun Teh. Kami menyiapkan pesta untuk teman-teman. Meja sudah penuh dengan kue jahe dan roti madu. Mimo menyuruhku mengambil teko biru. Teko itu milik nenek Mimo. Teko itu sudah sangat tua.", "Aku berjalan cepat ke dapur. Aku ingin cepat kembali ke taman. Lantainya licin karena air hujan. Kakiku tergelincir. Teko biru jatuh ke lantai. Tutupnya retak kecil.", "Jantungku berdebar kencang. Aku takut Mimo marah. Aku ingin menyembunyikan teko itu di lemari. Tetapi aku teringat pesan ibuku. Ibu selalu bilang bahwa kejujuran itu penting.", "Aku membawa teko itu kepada Mimo. Suaraku pelan sekali. \"Maaf, Mimo. Aku menjatuhkan teko nenekmu.\"", "Mimo memandang tutup yang retak. Lalu ia tersenyum. \"Terima kasih sudah jujur,\" katanya. \"Retak kecil ini bisa kita lem bersama.\"", "Kami merekatkan tutup teko dengan lem khusus. Teman-teman datang membawa bunga. Mimo menuang teh dari teko biru itu. Pesta teh tetap berjalan meriah. Hatiku terasa ringan. Aku senang telah berkata jujur."])

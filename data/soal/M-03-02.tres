@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_ersp8"]
+
+[resource]
+script = ExtResource("1_ersp8")
+id = "M-03-02"
+level = 3
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Wortel untuk Dua Sahabat"
+penjelasan = "{total} wortel dibagi rata ke 2 keranjang = {x} wortel di setiap keranjang."
+hint = Array[String](["Ada berapa keranjang yang menerima wortel?"])
+teks = "Mimo memetik {total} wortel dan menaruhnya di meja. Wortel itu dibagi rata ke keranjang Tupai dan keranjang Landak. Berapa wortel di setiap keranjang?"
+tip = "Dua sahabat harus mendapat wortel sama banyak."
+parameter = {
+"x": [3, 9]
+}
+turunan = {
+"total": "x * 2"
+}
+objek = "wortel"
+wadah = [{
+"id": "meja",
+"jenis": "meja",
+"nama": "Meja"
+}, {
+"id": "keranjang_tupai",
+"jenis": "keranjang",
+"nama": "Keranjang Tupai"
+}, {
+"id": "keranjang_landak",
+"jenis": "keranjang",
+"nama": "Keranjang Landak"
+}]
+isi_awal = {
+"meja": "total"
+}
+palet = Array[String](["tambah", "ambil", "bagi_rata", "jawab"])
+maks_blok = 4
+cek = "meja == 0 and keranjang_tupai == x and keranjang_landak == x"
+solusi = [{
+"dari": "meja",
+"n": "2",
+"tipe": "bagi_rata"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"bagi_rata": 1,
+"jawab": 2
+}
+kalimat_penting = Array[int]([0, 1])

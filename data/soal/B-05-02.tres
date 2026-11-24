@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Resource" path="res://data/bacaan/teko_biru_nenek.tres" id="1_ax3dh"]
+[ext_resource type="Script" path="res://core/soal_data.gd" id="2_mjn5j"]
+
+[resource]
+script = ExtResource("2_mjn5j")
+id = "B-05-02"
+level = 5
+urutan = 2
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+mode = "kartu"
+judul = "Perasaan Tokoh"
+penjelasan = "Saat teko jatuh: takut (\"Aku takut Mimo marah.\"). Di akhir cerita: lega (\"Hatiku terasa ringan.\")."
+hint = Array[String](["Cari kata perasaan di paragraf 3 dan di paragraf terakhir."])
+bacaan = ExtResource("1_ax3dh")
+pertanyaan = "Bagaimana perasaan \"aku\" berubah? Taruh kartu perasaan di slot yang tepat."
+slot = [{
+"jawaban": "takut",
+"label": "Saat teko jatuh"
+}, {
+"jawaban": "lega",
+"label": "Di akhir cerita"
+}]
+kartu = [{
+"bukti": "Aku takut Mimo marah.",
+"id": "takut",
+"teks": "Takut"
+}, {
+"bukti": "Hatiku terasa ringan.",
+"id": "lega",
+"teks": "Lega"
+}, {
+"bukti": "",
+"id": "marah",
+"teks": "Marah"
+}, {
+"bukti": "",
+"id": "bosan",
+"teks": "Bosan"
+}]

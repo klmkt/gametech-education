@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SoalData" format=3]
+
+[ext_resource type="Script" path="res://core/soal_data.gd" id="1_j35pa"]
+
+[resource]
+script = ExtResource("1_j35pa")
+id = "M-01-03"
+urutan = 3
+kompetensi = "(diisi Koordinator dari PDF Kerangka Asesmen)"
+judul = "Wortel di Keranjang"
+penjelasan = "Wortel bertambah {b}, lalu berkurang {c}. Jadi {a} + {b} - {c} = {hasil} wortel."
+hint = Array[String](["Ada dua kejadian: wortel bertambah, lalu berkurang. Pakai dua blok."])
+teks = "Di keranjang ada {a} wortel. Mimo memetik {b} wortel lagi dan memasukkannya ke keranjang. Lalu Mimo memberi {c} wortel kepada Tupai Kecil. Berapa wortel di keranjang sekarang?"
+tip = "Soal ini punya dua kejadian. Susun blok sesuai urutan ceritanya."
+parameter = {
+"a": [2, 6],
+"b": [2, 6],
+"c": [1, 4]
+}
+turunan = {
+"hasil": "a + b - c"
+}
+syarat = "a + b - c > 0 and b != c"
+objek = "wortel"
+wadah = [{
+"id": "keranjang",
+"jenis": "keranjang",
+"nama": "Keranjang"
+}]
+isi_awal = {
+"keranjang": "a"
+}
+palet = Array[String](["tambah", "ambil", "jawab"])
+maks_blok = 5
+cek = "keranjang == a + b - c"
+solusi = [{
+"jumlah": "b",
+"tipe": "tambah",
+"wadah": "keranjang"
+}, {
+"jumlah": "c",
+"tipe": "ambil",
+"wadah": "keranjang"
+}, {
+"tipe": "jawab"
+}]
+kalimat_blok = {
+"ambil": 2,
+"jawab": 3,
+"tambah": 1
+}
+kalimat_penting = Array[int]([0, 1, 2])

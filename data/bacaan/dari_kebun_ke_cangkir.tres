@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BacaanData" format=3]
+
+[ext_resource type="Script" path="res://core/bacaan_data.gd" id="1_ofa1p"]
+
+[resource]
+script = ExtResource("1_ofa1p")
+judul = "Dari Kebun ke Cangkir"
+paragraf = Array[String](["Teh adalah minuman hangat yang disukai banyak orang. Teh dibuat dari daun tanaman teh. Tanaman ini tumbuh baik di dataran tinggi. Udaranya sejuk dan hujannya cukup. Di Indonesia, banyak kebun teh berada di Jawa Barat. Kebun teh juga ada di Sumatra Utara dan Jawa Tengah.", "Petani memetik daun teh dengan teliti. Mereka tidak memetik semua daun. Mereka hanya memetik pucuk yang masih muda. Biasanya pucuk dipetik bersama dua helai daun di bawahnya. Daun muda menghasilkan teh yang lebih harum. Pucuk baru akan tumbuh lagi, sehingga daun bisa dipetik berkali-kali.", "Setelah dipetik, daun teh dibawa ke pabrik. Di sana daun dilayukan agar lemas. Kemudian daun digulung dengan mesin. Setelah itu daun dikeringkan sampai renyah. Langkahnya bisa sedikit berbeda untuk setiap jenis teh. Daun kering lalu dikemas dan dikirim ke toko. Di rumah, kita menyeduhnya dengan air panas.", "Jadi, secangkir teh yang kita minum sudah melewati perjalanan panjang dari kebun ke cangkir."])
